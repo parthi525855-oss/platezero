@@ -16,13 +16,13 @@ export function Header() {
   ]
 
   return (
-    <header className="bg-white border-b border-border sticky top-0 z-50">
+    <header className="bg-card border-b border-border sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-10 h-10 bg-waste rounded-lg flex items-center justify-center text-white font-bold text-lg">
             PZ
           </div>
-          <span className="font-bold text-neutral-dark hidden sm:inline">PlateZero</span>
+          <span className="font-bold text-foreground hidden sm:inline">PlateZero</span>
         </Link>
 
         {/* Desktop Menu */}
@@ -53,7 +53,7 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-border">
+        <div className="md:hidden bg-card border-t border-border">
           <div className="px-4 py-4 space-y-4">
             {links.map((link) => (
               <Link

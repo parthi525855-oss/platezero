@@ -38,7 +38,7 @@ export default function Home() {
       <Header />
       <main>
         {/* Hero Section - Split Design */}
-        <section className="min-h-screen bg-gradient-to-br from-white to-gray-50 flex items-center">
+        <section className="min-h-screen bg-gradient-to-br from-background via-background to-secondary flex items-center">
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
               {/* Left Side - Food Wasted */}
@@ -127,12 +127,12 @@ export default function Home() {
         </section>
 
         {/* Stats Section */}
-        <section className="py-16 md:py-24 bg-neutral-dark text-white">
+        <section className="py-16 md:py-24 bg-card">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-balance">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-balance text-foreground">
               The Global Crisis
             </h2>
-            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
               Understanding the scale of food waste and hunger helps us realize the urgency of action.
             </p>
 
@@ -143,10 +143,10 @@ export default function Home() {
                 const textColor = stat.color === 'waste' ? 'text-waste' : 'text-solution'
 
                 return (
-                  <Card key={idx} className={`p-6 bg-neutral-dark/50 border-${stat.color}/30`}>
+                  <Card key={idx} className={`p-6 bg-secondary border-${stat.color}/30`}>
                     <Icon className={`w-10 h-10 ${textColor} mb-4`} />
                     <p className={`text-3xl font-bold ${textColor} mb-2`}>{stat.number}</p>
-                    <p className="text-gray-300 text-sm leading-relaxed">{stat.label}</p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{stat.label}</p>
                   </Card>
                 )
               })}
