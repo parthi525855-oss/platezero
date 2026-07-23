@@ -59,7 +59,7 @@ export default function StatsPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-white to-gray-50">
+      <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -77,7 +77,7 @@ export default function StatsPage() {
           {/* Charts Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Waste by Stage - Pie Chart */}
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-xl font-bold text-foreground mb-4">Food Waste by Stage</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
@@ -115,7 +115,7 @@ export default function StatsPage() {
             </Card>
 
             {/* Waste Trend - Line Chart */}
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-xl font-bold text-foreground mb-4">Waste vs Hunger Trend</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={wasteOverTime}>
@@ -150,7 +150,7 @@ export default function StatsPage() {
             </Card>
 
             {/* Impact Metrics - Bar Chart */}
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-xl font-bold text-foreground mb-4">Annual Impact (Crores)</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={foodWasteImpact}>
@@ -169,7 +169,7 @@ export default function StatsPage() {
             </Card>
 
             {/* Rescue Programs - Bar Chart */}
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-xl font-bold text-foreground mb-4">Meals by Organization (thousands)</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={rescuePrograms} layout="vertical">
@@ -216,7 +216,7 @@ export default function StatsPage() {
           </div>
 
           {/* Insights */}
-          <Card className="p-8 md:p-12 bg-white border-2 border-waste/20">
+          <Card className="p-8 md:p-12 bg-card border-2 border-waste/20">
             <h2 className="text-2xl font-bold text-foreground mb-6">Key Insights</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {[

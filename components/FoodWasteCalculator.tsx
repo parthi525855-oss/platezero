@@ -44,7 +44,7 @@ export function FoodWasteCalculator() {
 
   return (
     <div className="space-y-6">
-      <Card className="p-6 md:p-8 bg-white">
+      <Card className="p-6 md:p-8 bg-card">
         <h2 className="text-2xl md:text-3xl font-bold mb-6 text-foreground">
           Calculate Your Food Waste
         </h2>

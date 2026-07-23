@@ -12,7 +12,7 @@ export default function CalculatorPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-white to-gray-50">
+      <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -29,7 +29,7 @@ export default function CalculatorPage() {
 
           {/* Info Cards */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-lg font-bold text-waste mb-3">How It Works</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Based on household size, meal frequency, and your waste percentage, we calculate your daily, monthly, and yearly food waste impact using data-driven estimates.
@@ -52,7 +52,7 @@ export default function CalculatorPage() {
           </div>
 
           {/* Tips Section */}
-          <Card className="mt-12 p-8 md:p-12 bg-gradient-to-r from-solution/10 to-solution/5 border-solution/30">
+          <Card className="mt-12 p-8 md:p-12 bg-secondary border-solution/30">
             <h2 className="text-2xl font-bold text-solution mb-6">Tips to Reduce Your Food Waste</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[

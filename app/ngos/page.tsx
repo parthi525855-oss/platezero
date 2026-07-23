@@ -92,7 +92,7 @@ export default function NGOPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-white to-gray-50">
+      <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -115,7 +115,7 @@ export default function NGOPage() {
           </div>
 
           {/* Impact Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-gradient-to-r from-waste/5 to-solution/5 p-8 md:p-12 rounded-xl border border-waste/10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-secondary p-8 md:p-12 rounded-xl border border-border">
             <div>
               <p className="text-4xl md:text-5xl font-bold text-waste mb-2">
                 {(ngos.reduce((sum, ngo) => sum + ngo.mealsServed, 0) / 1000).toFixed(0)}K
@@ -140,7 +140,7 @@ export default function NGOPage() {
           </div>
 
           {/* How to Help */}
-          <div className="mt-16 bg-white rounded-xl border border-border p-8 md:p-12">
+          <div className="mt-16 bg-card rounded-xl border border-border p-8 md:p-12">
             <h2 className="text-3xl font-bold text-foreground mb-6">How You Can Help</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {[

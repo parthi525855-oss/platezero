@@ -19,7 +19,7 @@ interface NGOCardProps {
 
 export function NGOCard({ ngo }: NGOCardProps) {
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow bg-white border-border h-full flex flex-col">
+    <Card className="overflow-hidden hover:shadow-lg transition-shadow bg-card border-border h-full flex flex-col">
       <div className="h-40 bg-gradient-to-br from-waste/20 to-solution/20 flex items-center justify-center text-4xl font-bold text-waste/50">
         {ngo.image}
       </div>

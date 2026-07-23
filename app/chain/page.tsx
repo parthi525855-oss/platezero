@@ -11,7 +11,7 @@ export default function ChainPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-white to-gray-50">
+      <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           {/* Header */}
           <div className="mb-12 text-center">

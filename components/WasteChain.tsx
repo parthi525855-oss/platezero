@@ -74,7 +74,7 @@ export function WasteChain() {
         <div className="space-y-4">
           {chainSteps.map((step, idx) => (
             <div key={idx}>
-              <Card className="p-6 md:p-8 bg-white border-waste/20 hover:border-waste/50 transition-all hover:shadow-lg">
+              <Card className="p-6 md:p-8 bg-card border-waste/20 hover:border-waste/50 transition-all hover:shadow-lg">
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <h3 className="text-2xl font-bold text-waste mb-2">{step.stage}</h3>
@@ -109,7 +109,7 @@ export function WasteChain() {
         <div className="space-y-4">
           {solutionSteps.map((step, idx) => (
             <div key={idx}>
-              <Card className="p-6 md:p-8 bg-white border-solution/20 hover:border-solution/50 transition-all hover:shadow-lg">
+              <Card className="p-6 md:p-8 bg-card border-solution/20 hover:border-solution/50 transition-all hover:shadow-lg">
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="text-2xl font-bold text-solution mb-2">{step.stage}</h3>
@@ -132,7 +132,7 @@ export function WasteChain() {
       </div>
 
       {/* Call to Action */}
-      <Card className="p-8 md:p-12 bg-gradient-to-r from-waste/10 to-solution/10 border-2 border-dashed border-waste/30">
+      <Card className="p-8 md:p-12 bg-secondary border-2 border-dashed border-waste/30">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           <div>
             <p className="text-4xl font-bold text-waste mb-2">1.3B</p>
