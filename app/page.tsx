@@ -1,6 +1,7 @@
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { AutoCounter } from '@/components/AutoCounter'
+import { ScrollingMarquee } from '@/components/ScrollingMarquee'
 import { Card } from '@/components/ui/card'
 import Link from 'next/link'
 import { Leaf, Heart, TrendingDown, Users } from 'lucide-react'
@@ -37,6 +38,9 @@ export default function Home() {
     <>
       <Header />
       <main>
+        {/* Scrolling Marquee Ticker */}
+        <ScrollingMarquee />
+
         {/* Hero Section - Split Design */}
         <section className="min-h-screen bg-gradient-to-br from-background via-background to-secondary flex items-center">
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 md:py-0">

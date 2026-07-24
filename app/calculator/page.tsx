@@ -36,14 +36,14 @@ export default function CalculatorPage() {
               </p>
             </Card>
 
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-lg font-bold text-solution mb-3">Key Metrics</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 We measure waste in kg, money lost in rupees, CO₂ emissions in kg, water wasted in liters, and the number of people who could be fed.
               </p>
             </Card>
 
-            <Card className="p-6 bg-white">
+            <Card className="p-6 bg-card">
               <h3 className="text-lg font-bold text-foreground mb-3">Take Action</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Once you see your impact, join an NGO, change your habits, or support food rescue programs. Every action counts.

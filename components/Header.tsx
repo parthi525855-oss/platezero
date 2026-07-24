@@ -10,6 +10,7 @@ export function Header() {
   const links = [
     { href: '/', label: 'Home' },
     { href: '/calculator', label: 'Calculator' },
+    { href: '/act', label: 'Act Now' },
     { href: '/ngos', label: 'NGO Feed' },
     { href: '/chain', label: 'Waste Chain' },
     { href: '/stats', label: 'Statistics' },

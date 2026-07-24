@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Card } from './ui/card'
+import { Share2 } from 'lucide-react'
 
 interface CalculatorResult {
   dailyWaste: number
@@ -40,6 +41,22 @@ export function FoodWasteCalculator() {
       waterWasted: Math.round(waterWasted),
       cost: Math.round(cost),
     })
+  }
+
+  const shareResults = () => {
+    if (!result) return
+    const text = `I calculated my food waste impact on PlateZero:\n\n📊 Daily: ${result.dailyWaste}kg\n📊 Yearly: ${result.yearlyWaste}kg\n💰 Cost: ₹${result.cost.toLocaleString()}\n🍽️ Could feed: ${result.peopleHungry} people daily\n🌍 CO₂ emissions: ${result.co2Emissions}kg\n\nJoin me in fighting food waste and hunger! platezero.com`
+
+    if (navigator.share) {
+      navigator.share({
+        title: 'My Food Waste Impact - PlateZero',
+        text: text,
+      })
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      const encoded = encodeURIComponent(text)
+      window.open(`https://twitter.com/intent/tweet?text=${encoded}`, '_blank')
+    }
   }
 
   return (
@@ -105,7 +122,17 @@ export function FoodWasteCalculator() {
       </Card>
 
       {result && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-6">
+          {/* Share Button */}
+          <button
+            onClick={shareResults}
+            className="w-full bg-solution hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2"
+          >
+            <Share2 className="w-5 h-5" />
+            Share My Results
+          </button>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="p-6 bg-waste/5 border-waste/30">
             <p className="text-sm font-medium text-waste mb-2">Daily Waste</p>
             <p className="text-3xl font-bold text-waste">{result.dailyWaste} kg</p>
@@ -145,6 +172,7 @@ export function FoodWasteCalculator() {
             <p className="text-sm font-medium text-solution mb-2">Annual Potential</p>
             <p className="text-2xl font-bold text-solution">Feed {result.peopleHungry * 365} people</p>
           </Card>
+        </div>
         </div>
       )}
     </div>
