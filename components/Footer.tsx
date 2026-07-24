@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-16">
@@ -14,6 +16,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/" className="hover:text-waste transition-colors">Home</a></li>
               <li><a href="/calculator" className="hover:text-waste transition-colors">Calculator</a></li>
+              <li><a href="/act" className="hover:text-waste transition-colors">Act Now</a></li>
               <li><a href="/ngos" className="hover:text-waste transition-colors">NGO Feed</a></li>
               <li><a href="/stats" className="hover:text-waste transition-colors">Statistics</a></li>
             </ul>
@@ -23,9 +26,9 @@ export function Footer() {
             <p className="text-muted-foreground text-sm mb-4">
               Be part of the movement. Help reduce food waste and fight hunger.
             </p>
-            <button className="bg-waste hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+            <Link href="/act" className="inline-block bg-waste hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
               Get Involved
-            </button>
+            </Link>
           </div>
         </div>
         <div className="border-t border-border pt-8 text-center text-muted-foreground text-sm">
