@@ -168,6 +168,15 @@ export default function Home() {
               Calculate your food waste, learn from organizations fighting hunger, and join the movement for a world with PlateZero.
             </p>
 
+            <div className="mb-8">
+              <Link
+                href="/act"
+                className="inline-block bg-waste hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg transition-colors text-lg"
+              >
+                Get Involved Now
+              </Link>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <Link
                 href="/calculator"
