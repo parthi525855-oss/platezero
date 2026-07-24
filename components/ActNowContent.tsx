@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import { Card } from './ui/card'
-import { Send } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 import { ActionCard } from './ActionCard'
+import { DonateModal } from './DonateModal'
+import { ShareModal } from './ShareModal'
 
 const initialPledges = [
   { name: 'Rajesh Kumar', city: 'Mumbai', pledge: 'I will reduce my daily food waste by 50%' },
@@ -19,6 +21,16 @@ export function ActNowContent() {
   const [pledgeName, setPledgeName] = useState('')
   const [pledgeCity, setPledgeCity] = useState('')
   const [pledgeText, setPledgeText] = useState('')
+  const [successPledge, setSuccessPledge] = useState<{ name: string; city: string; pledge: string } | null>(null)
+
+  const [showDonateModal, setShowDonateModal] = useState(false)
+  const [showShareModal, setShowShareModal] = useState(false)
+
+  const [volunteerName, setVolunteerName] = useState('')
+  const [volunteerCity, setVolunteerCity] = useState('')
+  const [volunteerAvailability, setVolunteerAvailability] = useState('weekends')
+  const [volunteerSkills, setVolunteerSkills] = useState('')
+  const [volunteerSuccess, setVolunteerSuccess] = useState(false)
 
   const handleMakePledge = () => {
     if (pledgeName && pledgeCity && pledgeText) {
@@ -27,11 +39,28 @@ export function ActNowContent() {
         city: pledgeCity,
         pledge: pledgeText,
       }
+      setSuccessPledge(newPledge)
       setPledges([newPledge, ...pledges.slice(0, 4)])
       setPledgeCount(pledgeCount + 1)
       setPledgeName('')
       setPledgeCity('')
       setPledgeText('')
+      
+      // Clear success message after 5 seconds
+      setTimeout(() => setSuccessPledge(null), 5000)
+    }
+  }
+
+  const handleVolunteerSubmit = () => {
+    if (volunteerName && volunteerCity && volunteerSkills) {
+      setVolunteerSuccess(true)
+      setVolunteerName('')
+      setVolunteerCity('')
+      setVolunteerAvailability('weekends')
+      setVolunteerSkills('')
+      
+      // Clear success message after 5 seconds
+      setTimeout(() => setVolunteerSuccess(false), 5000)
     }
   }
 
@@ -69,6 +98,7 @@ export function ActNowContent() {
             description="Support food rescue organizations, NGOs, and community programs that work to feed those in need and reduce waste."
             action="Donate Now"
             color="waste"
+            onClick={() => setShowDonateModal(true)}
           />
           <ActionCard
             icon="🤝"
@@ -76,6 +106,7 @@ export function ActNowContent() {
             description="Dedicate your time to food rescue, community kitchens, or awareness campaigns in your area."
             action="Find Opportunities"
             color="solution"
+            onClick={() => document.getElementById('volunteer-form')?.scrollIntoView({ behavior: 'smooth' })}
           />
           <ActionCard
             icon="✋"
@@ -91,11 +122,102 @@ export function ActNowContent() {
             description="Spread awareness about food waste and hunger. Share PlateZero with your network and inspire others to act."
             action="Share This Cause"
             color="solution"
+            onClick={() => setShowShareModal(true)}
           />
         </div>
 
+        {/* Volunteer Form */}
+        <Card id="volunteer-form" className="p-8 md:p-12 bg-card border-2 border-waste/30 mb-16 scroll-mt-20">
+          <h2 className="text-3xl font-bold text-waste mb-6">Register as a Volunteer</h2>
+          <p className="text-muted-foreground mb-8">
+            Join our community of volunteers working to reduce food waste and feed those in need.
+          </p>
+
+          {volunteerSuccess && (
+            <div className="mb-6 p-4 bg-solution/10 border border-solution rounded-lg flex items-start gap-3">
+              <CheckCircle className="w-6 h-6 text-solution flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-solution">Thank you for volunteering!</p>
+                <p className="text-sm text-solution/80">We'll contact you soon with opportunities in your area.</p>
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={volunteerName}
+                onChange={(e) => setVolunteerName(e.target.value)}
+                className="px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-waste"
+              />
+              <input
+                type="text"
+                placeholder="City"
+                value={volunteerCity}
+                onChange={(e) => setVolunteerCity(e.target.value)}
+                className="px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-waste"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">Availability</label>
+              <select
+                value={volunteerAvailability}
+                onChange={(e) => setVolunteerAvailability(e.target.value)}
+                className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-waste"
+              >
+                <option value="weekdays">Weekdays</option>
+                <option value="weekends">Weekends</option>
+                <option value="flexible">Flexible</option>
+                <option value="evenings">Evenings</option>
+              </select>
+            </div>
+
+            <textarea
+              placeholder="Your Skills (e.g., Cooking, Transportation, Social Media, Communication...)"
+              value={volunteerSkills}
+              onChange={(e) => setVolunteerSkills(e.target.value)}
+              rows={3}
+              className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-waste"
+            />
+
+            <button
+              onClick={handleVolunteerSubmit}
+              className="w-full bg-waste hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+            >
+              Register as Volunteer
+            </button>
+          </div>
+        </Card>
+
+        {/* Success Card for Pledge */}
+        {successPledge && (
+          <Card className="mb-16 p-8 md:p-12 bg-gradient-to-r from-solution/10 to-solution/5 border-2 border-solution/50">
+            <div className="flex items-start gap-4">
+              <CheckCircle className="w-8 h-8 text-solution flex-shrink-0 mt-1" />
+              <div className="flex-1">
+                <h3 className="text-2xl font-bold text-solution mb-2">Thank You for Your Pledge!</h3>
+                <div className="bg-card rounded-lg p-4 mb-4">
+                  <p className="text-sm text-muted-foreground mb-2">
+                    <span className="font-semibold text-foreground">{successPledge.name}</span> from{' '}
+                    <span className="font-semibold text-foreground">{successPledge.city}</span>
+                  </p>
+                  <p className="text-base text-foreground italic">
+                    &quot;{successPledge.pledge}&quot;
+                  </p>
+                </div>
+                <p className="text-sm text-solution">
+                  Your pledge has been added to our wall and will inspire others to act!
+                </p>
+              </div>
+            </div>
+          </Card>
+        )}
+
         {/* Pledge Form */}
-        <Card id="pledge-form" className="p-8 md:p-12 bg-card border-2 border-solution/30 mb-16">
+        <Card id="pledge-form" className="p-8 md:p-12 bg-card border-2 border-solution/30 mb-16 scroll-mt-20">
           <h2 className="text-3xl font-bold text-solution mb-6">Make Your Pledge</h2>
           <p className="text-muted-foreground mb-8">
             What will you pledge to do to help fight food waste and hunger?
@@ -177,6 +299,10 @@ export function ActNowContent() {
           </div>
         </Card>
       </div>
+
+      {/* Modals */}
+      <DonateModal isOpen={showDonateModal} onClose={() => setShowDonateModal(false)} />
+      <ShareModal isOpen={showShareModal} onClose={() => setShowShareModal(false)} />
     </main>
   )
 }
